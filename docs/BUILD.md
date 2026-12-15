@@ -42,8 +42,31 @@ Lo script `setup_totem_linux.sh` crea da zero la cartella di lavoro di `live-bui
    - `etc/lightdm/`: tema della schermata di login;
    - policy, icone e lanciatori di Totem Browser e Totem Social;
    - configurazione e branding di Calamares.
-4. **Hook** (`config/hooks/normal/*.hook.chroot`): script eseguiti dentro il sistema in costruzione, dopo l'installazione dei pacchetti. Attivano il tema Plymouth, impostano i default di LightDM, registrano Totem Browser come browser predefinito, aggiornano la cache delle icone e rimuovono i file superflui per ridurre la dimensione.
-5. **Bootloader** (`config/bootloaders/`): tema nero/verde e logo per ISOLINUX (BIOS) e GRUB (UEFI), con le voci di menu Reply Totem.
+4. **Parametri di avvio**: il sistema live parte con
+   ```
+   boot=live components quiet splash hostname=reply-totem username=totem user-fullname=Totem
+   locales=it_IT.UTF-8 keyboard-layouts=it timezone=Europe/Rome
+   ```
+   Così lingua, tastiera e fuso orario sono già impostati in italiano.
+5. **Hook** (`config/hooks/normal/*.hook.chroot`): script eseguiti dentro il sistema in costruzione, dopo l'installazione dei pacchetti. Completano la configurazione del sistema (tema di avvio, impostazioni di sistema, cache) e rimuovono i file superflui per ridurre la dimensione dell'immagine.
+6. **Bootloader** (`config/bootloaders/`): tema nero/verde e logo per ISOLINUX (BIOS) e GRUB (UEFI), con le voci di menu Reply Totem.
+
+## Struttura della ISO prodotta
+
+```
+/
+├── .disk/info                 identificativo del supporto
+├── EFI/boot/  efi.img         avvio UEFI (GRUB)
+├── boot/grub/                 menu e tema GRUB
+├── isolinux/                  avvio BIOS (menu, splash.png)
+├── live/
+│   ├── vmlinuz, initrd.img    kernel e initramfs (live-boot)
+│   ├── filesystem.squashfs    l'intero sistema compresso
+│   └── filesystem.packages    elenco dei pacchetti
+└── sha256sum.txt              checksum dei file interni
+```
+
+Il volume ha etichetta `REPLY_TOTEM_LINUX`.
 
 ## 3. Build
 
@@ -110,9 +133,13 @@ sudo cmp -n $(stat -c%s reply-totem-linux-amd64.hybrid.iso) reply-totem-linux-am
 
 (`/dev/sdX` è la chiavetta. Controllala con `lsblk` prima di scrivere: `dd` cancella tutto senza chiedere conferma.)
 
-## 7. Pubblicazione
+## 7. Secure Boot
 
-La ISO supera i 100 MB, il limite di GitHub per un singolo file nel repository. Per questo è pubblicata come allegato di una **Release**, insieme al file `SHA256SUMS`:
+La ISO usa GRUB EFI non firmato (`grub-efi-amd64-unsigned`) e non include `shim-signed`, quindi non si avvia con Secure Boot attivo. Per supportarlo bisognerebbe aggiungere i pacchetti `shim-signed` e `grub-efi-amd64-signed` e configurare live-build per usarli.
+
+## 8. Pubblicazione
+
+La ISO supera i 100 MB, il limite di GitHub per un singolo file nel repository. Per questo è pubblicata come allegato di una **Release**. Il checksum è nel file `SHA256SUMS` del repository:
 
 ```bash
 sha256sum reply-totem-linux-amd64.hybrid.iso > SHA256SUMS

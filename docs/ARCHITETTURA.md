@@ -22,6 +22,21 @@ Reply Totem Linux nasce con quattro obiettivi:
 | Installer | Calamares | Installer grafico usato da molte distribuzioni, con supporto per i sistemi live Debian |
 | Browser | Firefox ESR, ribrandizzato come Totem Browser | Motore maturo e aggiornato; le policy aziendali permettono di cambiarne l'aspetto senza ricompilarlo |
 
+## Versioni dei componenti (release v1.0)
+
+| Componente | Versione |
+|---|---|
+| Kernel Linux | 6.12.121 (Debian 13) |
+| XFCE | 4.20 (menu Whisker) |
+| LightDM / greeter GTK | 1.32 / 2.0.9 |
+| Firefox ESR (Totem Browser) | 153.9 ESR |
+| Calamares | 3.3.14 |
+| NetworkManager | 1.52 |
+| PipeWire | 1.4 |
+| live-boot / live-config | 20250815 / 11.0.5 |
+
+L'immagine contiene 952 pacchetti Debian. L'elenco completo è nella ISO, in `/live/filesystem.packages`.
+
 ## Formato dell'immagine
 
 L'immagine è una **ISO ibrida** (`*.hybrid.iso`). Lo stesso file:
@@ -32,7 +47,7 @@ L'immagine è una **ISO ibrida** (`*.hybrid.iso`). Lo stesso file:
   - **ISOLINUX/SYSLINUX** su PC con BIOS (Legacy/CSM);
   - **GRUB EFI** su PC con UEFI.
 
-Il sistema live è compresso in un file **SquashFS**. All'avvio viene montato in sola lettura, con sopra un livello scrivibile in RAM (overlayfs). Per questo le modifiche fatte in live si perdono allo spegnimento.
+Il sistema live è compresso in un file **SquashFS** (`/live/filesystem.squashfs`). All'avvio viene montato in sola lettura, con sopra un livello scrivibile in RAM (overlayfs). Per questo le modifiche fatte in live si perdono allo spegnimento.
 
 ## Struttura logica
 

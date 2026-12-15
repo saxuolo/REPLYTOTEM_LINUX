@@ -14,7 +14,11 @@ Scarica la ISO dalla pagina **[Releases](https://github.com/saxuolo/REPLYTOTEM_L
 |---|---|---|
 | `reply-totem-linux-amd64.hybrid.iso` | ~940 MB | 64 bit (x86_64) |
 
-Prima di usarla, verifica l'integrità con il checksum SHA-256 pubblicato nella release:
+Prima di usarla, verifica l'integrità con il checksum SHA-256 (anche nel file [`SHA256SUMS`](SHA256SUMS)):
+
+```
+4b3bdc90279ea77c04684239608b89d4c0a31dc4074b8d5ea2c06dfa305b822f  reply-totem-linux-amd64.hybrid.iso
+```
 
 ```bash
 # Linux / macOS
@@ -29,9 +33,9 @@ Get-FileHash .\reply-totem-linux-amd64.hybrid.iso -Algorithm SHA256
 ## Avvio rapido
 
 1. Scrivi la ISO su una chiavetta USB da almeno 2 GB con [Rufus](https://rufus.ie) (modalità "DD"), [balenaEtcher](https://etcher.balena.io) oppure `dd` su Linux. **Tutti i dati sulla chiavetta verranno cancellati.**
-2. Riavvia il PC e scegli la chiavetta dal menu di avvio (di solito F12, F11, F8 o Esc).
-3. Nel menu Reply Totem seleziona **Avvia Reply Totem Linux**.
-4. Il desktop si apre automaticamente.
+2. Disattiva **Secure Boot** nel BIOS/UEFI (vedi [Problemi noti](#problemi-noti)), riavvia il PC e scegli la chiavetta dal menu di avvio (di solito F12, F11, F8 o Esc).
+3. Nel menu di avvio Reply Totem lascia selezionata la prima voce, **Live system (amd64)**, e premi Invio.
+4. Il desktop si apre automaticamente, già in italiano, con tastiera italiana e fuso orario di Roma.
 
 | Utente live | Password |
 |---|---|
@@ -50,7 +54,7 @@ Guida completa: [docs/INSTALLAZIONE.md](docs/INSTALLAZIONE.md)
 - **Totem Social**: un'app con i collegamenti a Instagram, TikTok, YouTube, Twitch, X, Discord, Facebook, LinkedIn, al sito, allo store, alle news e alla gaming house
 - **Sfondi**: lo sfondo predefinito, quelli del media kit ufficiale e quelli personali messi nella cartella `~/Immagini/Sfondi`
 - **Installer grafico** (Calamares) con le opzioni "Cancella disco" e "Installa a fianco"
-- Connessione di rete, audio e strumenti di base
+- Rete con NetworkManager e firmware Wi-Fi per le schede più diffuse (Intel, Realtek, Atheros, Broadcom), audio con PipeWire, file manager Thunar
 
 ## Documentazione tecnica
 
@@ -74,7 +78,7 @@ Guida completa: [docs/INSTALLAZIONE.md](docs/INSTALLAZIONE.md)
 
 - Nella schermata di login, il menu di spegnimento mostra le voci senza icone.
 - La finestra "Informazioni" di Totem Browser riporta ancora il nome del motore originale (Firefox).
-- **Secure Boot**: se il PC non avvia la chiavetta, disattiva temporaneamente Secure Boot dal BIOS/UEFI.
+- **Secure Boot non è supportato**: la ISO non contiene un bootloader firmato. Disattiva Secure Boot nel BIOS/UEFI prima di avviare la chiavetta e prima di installare.
 
 Segnalazioni e proposte: apri una [Issue](https://github.com/saxuolo/REPLYTOTEM_LINUX/issues).
 

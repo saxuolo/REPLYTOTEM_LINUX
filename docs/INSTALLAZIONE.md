@@ -2,7 +2,7 @@
 
 ## 1. Scarica e verifica la ISO
 
-Scarica `reply-totem-linux-amd64.hybrid.iso` e `SHA256SUMS` dalla pagina [Releases](https://github.com/saxuolo/REPLYTOTEM_LINUX/releases/latest), poi controlla che il file sia integro:
+Scarica `reply-totem-linux-amd64.hybrid.iso` dalla pagina [Releases](https://github.com/saxuolo/REPLYTOTEM_LINUX/releases/latest) e il file [`SHA256SUMS`](https://github.com/saxuolo/REPLYTOTEM_LINUX/blob/main/SHA256SUMS) dal repository. Mettili nella stessa cartella e controlla che la ISO sia integra:
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -40,16 +40,18 @@ sudo dd if=reply-totem-linux-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress 
 1. Inserisci la chiavetta e accendi o riavvia il PC.
 2. Apri il menu di avvio. Il tasto cambia a seconda del produttore: di solito **F12**, F11, F10, F8 o Esc.
 3. Scegli la voce USB. Se compaiono due voci, una con "UEFI" e una senza, preferisci quella **UEFI**.
-4. Nel menu Reply Totem scegli **Avvia Reply Totem Linux**.
+4. Nel menu di avvio Reply Totem scegli la prima voce, **Live system (amd64)**. La seconda, "fail-safe mode", serve per i PC che non si avviano normalmente.
 
-**Se la chiavetta non parte:**
-- Entra nel BIOS/UEFI (di solito F2 o Canc all'accensione) e disattiva **Secure Boot**.
+**Importante: disattiva Secure Boot.** Reply Totem Linux non ha un bootloader firmato e con Secure Boot attivo non parte. Entra nel BIOS/UEFI (di solito F2 o Canc all'accensione), cerca **Secure Boot** e mettilo su **Disabled**.
+
+**Se la chiavetta non parte comunque:**
+- Prova la voce "fail-safe mode".
 - Su PC molto vecchi attiva **Legacy/CSM**.
 - Riscrivi la chiavetta in modalità DD.
 
 ## 4. Modalità live
 
-Il desktop si apre direttamente.
+Il desktop si apre direttamente, già in italiano, con tastiera italiana e fuso orario di Roma.
 
 - Utente: `totem`. Password (per esempio per `sudo`): `live`.
 - Tutto funziona dalla RAM. **Allo spegnimento le modifiche e i file salvati si perdono.**
@@ -65,7 +67,7 @@ Il desktop si apre direttamente.
    - **Cancella disco**: Reply Totem Linux occupa tutto il disco. Tutto quello che c'era viene eliminato.
    - **Installa a fianco**: affianca Reply Totem Linux a un sistema esistente, per esempio Windows, ridimensionando la sua partizione. A ogni avvio puoi scegliere quale sistema usare.
 4. Crea il tuo utente e la password.
-5. Conferma e attendi. In una macchina di prova sono serviti circa 10 minuti.
+5. Conferma e attendi. In una macchina di prova sono serviti circa 10 minuti. Alla fine l'installer rimuove dal sistema installato i componenti che servono solo in live, compreso se stesso.
 6. Riavvia e togli la chiavetta.
 
 Il sistema installato si avvia con il menu GRUB Reply Totem, poi mostra la schermata di login e il desktop. A differenza della modalità live, **le modifiche vengono salvate**.
