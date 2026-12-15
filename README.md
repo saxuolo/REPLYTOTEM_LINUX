@@ -56,6 +56,18 @@ Guida completa: [docs/INSTALLAZIONE.md](docs/INSTALLAZIONE.md)
 - **Installer grafico** (Calamares) con le opzioni "Cancella disco" e "Installa a fianco"
 - Rete con NetworkManager e firmware Wi-Fi per le schede più diffuse (Intel, Realtek, Atheros, Broadcom), audio con PipeWire, file manager Thunar
 
+## Codice sorgente
+
+Tutta la distro è generata dallo script [`src/setup_totem_linux.sh`](src/setup_totem_linux.sh), che si trova insieme a logo e sfondi nella cartella [`src/`](src/). Per ricostruire la ISO:
+
+```bash
+cd src
+sudo ./setup_totem_linux.sh --dir ~/rt-build
+cd ~/rt-build && sudo ./auto/build
+```
+
+Struttura dello script e opzioni: [src/README.md](src/README.md). Guida completa: [docs/BUILD.md](docs/BUILD.md).
+
 ## Documentazione tecnica
 
 | Documento | Contenuto |

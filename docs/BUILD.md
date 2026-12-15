@@ -70,14 +70,18 @@ Il volume ha etichetta `REPLY_TOTEM_LINUX`.
 
 ## 3. Build
 
+Lo script e i file grafici che usa (logo, sfondo predefinito, cartella `wallpapers/`) sono nella cartella [`src/`](../src/) del repository. Lo script li cerca accanto a sé.
+
 ```bash
+git clone https://github.com/saxuolo/REPLYTOTEM_LINUX.git
+cd REPLYTOTEM_LINUX/src
 chmod +x setup_totem_linux.sh
-./setup_totem_linux.sh            # genera l'albero live-build
-cd <cartella-di-lavoro>           # la cartella creata dallo script
-sudo lb build 2>&1 | tee build.log
+sudo ./setup_totem_linux.sh --dir ~/rt-build   # genera l'albero live-build
+cd ~/rt-build
+sudo ./auto/build                              # esegue lb build e salva build.log
 ```
 
-Il risultato è l'immagine ibrida `reply-totem-linux-amd64.hybrid.iso` nella cartella di lavoro.
+Il risultato è l'immagine ibrida `reply-totem-linux-amd64.hybrid.iso` nella cartella di lavoro. Con `--build` lo script avvia la build da solo; con `--help` mostra tutte le opzioni.
 
 Per ricostruire da zero:
 

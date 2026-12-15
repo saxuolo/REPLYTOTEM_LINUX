@@ -23,7 +23,7 @@ L'installer Calamares è distribuito con licenza **GPL-3.0-or-later**.
 
 ## Script e documentazione di questo repository
 
-Gli script di build e la documentazione di questo repository sono a cura del team Reply Totem.
+Gli script di build (cartella [`src/`](../src/)) e la documentazione di questo repository sono a cura del team Reply Totem.
 
 ## Marchi e grafica Reply Totem
 
